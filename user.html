@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tài khoản – Tumbleweed</title>
+  <meta name="description" content="Tài khoản – Tumbleweed" />
+  <link rel="icon" type="image/svg+xml" href="images/logo1.svg" />
+  <!-- Bật dark mode TRƯỚC khi vẽ trang để không bị nháy màu sáng -->
+  <script>try{if(localStorage.getItem('darkmode'))document.documentElement.classList.add('darkmode')}catch(e){}</script>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-user">
+<div id="site-header"></div>
+<main class="user-container">
+  <div class="user-tabs" role="tablist">
+    <button type="button" class="user-tab active" data-tab="account">Thông tin tài khoản</button>
+    <button type="button" class="user-tab" data-tab="watchlist">Watchlist</button>
+    <button type="button" class="user-tab" data-tab="liked">Đã like</button>
+    <button type="button" class="user-tab" data-tab="hearted">Đã "tim"</button>
+    <button type="button" class="user-tab" data-tab="comment">Bình luận</button>
+    <button type="button" class="user-tab" data-tab="pending">Đơn hàng</button>
+  </div>
+
+  <div class="user-panel active" id="panel-account">
+    <form id="user-info-form">
+      <div class="user-info-main">
+        <div class="user-avatar-wrap">
+          <img class="user-avatar" id="user-avatar" src="images/default-avatar.svg" alt="Ảnh đại diện" width="140" height="140" />
+          <input id="user-avatar-upload" type="file" accept="image/*" hidden />
+          <label class="user-upload-label" for="user-avatar-upload">Tải lên ảnh đại diện</label>
+        </div>
+        <div class="user-info-fields">
+          <div class="form-group"><label for="info-username">Tên tài khoản</label><input id="info-username" type="text" disabled /></div>
+          <div class="form-group"><label for="info-fullname">Họ và tên</label><input id="info-fullname" type="text" required /></div>
+          <div class="form-group"><label for="info-birthday">Ngày sinh</label><input id="info-birthday" type="date" /></div>
+          <div class="form-group"><label for="info-gender">Giới tính</label>
+            <select id="info-gender"><option value="">-- Chọn giới tính --</option><option>Nam</option><option>Nữ</option><option>Khác</option></select></div>
+          <div class="form-group"><label for="info-hometown">Quê quán</label><input id="info-hometown" type="text" /></div>
+          <div class="form-group"><label for="info-role">Loại tài khoản</label><input id="info-role" type="text" disabled /></div>
+        </div>
+      </div>
+      <div class="user-info-btns"><button class="form-btn" type="submit">Lưu thông tin</button></div>
+    </form>
+
+    <div class="change-pass-wrap">
+      <h3>Đổi mật khẩu</h3>
+      <form id="change-pass-form">
+        <div class="form-group"><label for="old-pass">Mật khẩu hiện tại</label><input id="old-pass" type="password" required autocomplete="current-password" /></div>
+        <div class="form-group"><label for="new-pass">Mật khẩu mới</label><input id="new-pass" type="password" required minlength="4" autocomplete="new-password" /></div>
+        <div class="form-group"><label for="confirm-pass">Nhập lại mật khẩu mới</label><input id="confirm-pass" type="password" required autocomplete="new-password" /></div>
+        <button class="form-btn" type="submit">Đổi mật khẩu</button>
+        <div class="form-message" id="pass-msg" role="alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="user-panel" id="panel-watchlist"><h3>Watchlist của bạn</h3><div class="movie-list" id="watchlist-list"></div></div>
+  <div class="user-panel" id="panel-liked"><h3>Đã like</h3><div class="movie-list" id="liked-list"></div></div>
+  <div class="user-panel" id="panel-hearted"><h3>Đã "tim"</h3><div class="movie-list" id="hearted-list"></div></div>
+  <div class="user-panel" id="panel-comment"><h3>Bình luận của bạn</h3><ul class="plain-list" id="comment-list"></ul></div>
+  <div class="user-panel" id="panel-pending"><h3>Đơn hàng chờ xử lý</h3><ul class="plain-list" id="order-list"></ul></div>
+</main>
+<div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/shop-model.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>

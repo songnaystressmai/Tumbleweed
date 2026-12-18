@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TV Shows – Tumbleweed</title>
+  <meta name="description" content="TV Shows – Tumbleweed" />
+  <link rel="icon" type="image/svg+xml" href="images/logo1.svg" />
+  <!-- Bật dark mode TRƯỚC khi vẽ trang để không bị nháy màu sáng -->
+  <script>try{if(localStorage.getItem('darkmode'))document.documentElement.classList.add('darkmode')}catch(e){}</script>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-shows">
+<div id="site-header"></div>
+<main class="tvs-main">
+  <aside class="tvs-sidebar" aria-label="Danh mục TV Shows">
+    <h2 class="sidebar-title">Danh mục</h2>
+    <nav class="tvs-categories" id="tvs-categories"></nav>
+  </aside>
+  <section class="tvs-content">
+    <h1 class="sr-only">TV Shows</h1>
+    <div class="tvs-searchbar">
+      <input id="tvs-search" type="search" placeholder="Tìm tên show..." aria-label="Tìm tên show" />
+      <button id="tvs-search-btn" type="button" aria-label="Tìm kiếm"><i class="fa fa-search"></i></button>
+    </div>
+    <div id="tvs-list" class="tvs-list"></div>
+    <!-- Lỗi cũ: chỗ này từng bị đặt trùng id="tvs-list" nên JS không tìm thấy #tvs-pagination -->
+    <div id="tvs-pagination" class="tvs-pagination"></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/shows.js"></script>
+</body>
+</html>

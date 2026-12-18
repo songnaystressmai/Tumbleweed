@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quản trị – Tumbleweed</title>
+  <meta name="description" content="Quản trị – Tumbleweed" />
+  <link rel="icon" type="image/svg+xml" href="images/logo1.svg" />
+  <!-- Bật dark mode TRƯỚC khi vẽ trang để không bị nháy màu sáng -->
+  <script>try{if(localStorage.getItem('darkmode'))document.documentElement.classList.add('darkmode')}catch(e){}</script>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-admin">
+<header class="admin-header">
+  <h1>Trang Quản Lý Hệ Thống</h1>
+  <div class="admin-header__actions">
+    <a href="index.html" class="admin-link">← Về trang chủ</a>
+    <button type="button" id="logout-admin">Đăng xuất</button>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div class="admin-tabs" role="tablist">
+    <button type="button" class="admin-tab active" data-tab="users">Người dùng</button>
+    <button type="button" class="admin-tab" data-tab="pending-orders">Đơn chờ xử lý</button>
+    <button type="button" class="admin-tab" data-tab="done-orders">Đơn đã xử lý</button>
+    <button type="button" class="admin-tab" data-tab="products">Sản phẩm</button>
+    <button type="button" class="admin-tab" data-tab="activities">Hoạt động</button>
+    <button type="button" class="admin-tab" data-tab="stat">Thống kê</button>
+  </div>
+
+  <section class="admin-panel active" id="panel-users">
+    <h2>Quản lý người dùng</h2>
+    <div class="table-wrap"><table class="admin-table" id="user-table">
+      <thead><tr><th>Username</th><th>Họ tên</th><th>Quyền</th><th>Hành động</th></tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="admin-panel" id="panel-pending-orders">
+    <h2>Đơn hàng chờ xử lý</h2>
+    <div class="table-wrap"><table class="admin-table" id="pending-orders-table">
+      <thead><tr><th>Tài khoản</th><th>Sản phẩm</th><th>Số lượng</th><th>Thành tiền</th><th>Ngày đặt</th><th>Hành động</th></tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="admin-panel" id="panel-done-orders">
+    <h2>Đơn hàng đã xử lý</h2>
+    <div class="table-wrap"><table class="admin-table" id="done-orders-table">
+      <thead><tr><th>Tài khoản</th><th>Sản phẩm</th><th>Số lượng</th><th>Thành tiền</th><th>Ngày đặt</th></tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="admin-panel" id="panel-products">
+    <h2>Quản lý sản phẩm</h2>
+    <form class="add-product-form" id="add-product-form">
+      <input id="prod-name" type="text" placeholder="Tên sản phẩm" required />
+      <input id="prod-cat" type="text" list="cat-list" placeholder="Danh mục (chọn hoặc gõ mới)" required />
+      <datalist id="cat-list"></datalist>
+      <input id="prod-qty" type="number" min="0" placeholder="Số lượng" required />
+      <input id="prod-price" type="number" min="0" placeholder="Giá (VND)" required />
+      <input id="prod-img" type="file" accept="image/*" aria-label="Ảnh sản phẩm (không bắt buộc)" />
+      <button type="submit">Thêm sản phẩm</button>
+      <button type="button" id="reset-shop" class="danger">Khôi phục dữ liệu mẫu</button>
+    </form>
+    <div class="table-wrap"><table class="admin-table" id="product-table">
+      <thead><tr><th>Ảnh</th><th>Tên sản phẩm</th><th>Danh mục</th><th>Số lượng</th><th>Giá</th><th>Hành động</th></tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="admin-panel" id="panel-activities">
+    <h2>Hoạt động người dùng</h2>
+    <p><button type="button" id="clear-activities" class="danger">Xoá nhật ký</button></p>
+    <div id="user-activities"></div>
+  </section>
+
+  <section class="admin-panel" id="panel-stat">
+    <h2>Lượt đăng nhập 14 ngày gần nhất</h2>
+    <p id="stat-total" class="tw-muted"></p>
+    <div class="chart-box"><canvas id="loginChart"></canvas></div>
+  </section>
+</main>
+  <script src="vendor/chartjs/chart.umd.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/shop-model.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

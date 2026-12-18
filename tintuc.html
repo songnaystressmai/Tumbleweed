@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tin tức – Tumbleweed</title>
+  <meta name="description" content="Tin tức – Tumbleweed" />
+  <link rel="icon" type="image/svg+xml" href="images/logo1.svg" />
+  <!-- Bật dark mode TRƯỚC khi vẽ trang để không bị nháy màu sáng -->
+  <script>try{if(localStorage.getItem('darkmode'))document.documentElement.classList.add('darkmode')}catch(e){}</script>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-tintuc">
+<div id="site-header"></div>
+<main class="nfeed-main">
+  <h1 class="sr-only">Tin Tức</h1>
+  <div class="nfeed-filter-bar">
+    <div class="nfeed-searchrow">
+      <input id="nfeed-search" type="search" placeholder="Tìm tiêu đề, tên tác giả..." aria-label="Tìm tin tức" />
+      <button id="nfeed-search-btn" type="button">Tìm kiếm</button>
+    </div>
+    <div class="nfeed-categories">
+      <button type="button" class="nfeed-cat-btn active" data-cat="all">Tất cả</button>
+      <button type="button" class="nfeed-cat-btn" data-cat="tinmoi">Tin mới</button>
+      <button type="button" class="nfeed-cat-btn" data-cat="tinhot">Tin hot</button>
+      <button type="button" class="nfeed-cat-btn" data-cat="tg">Thế giới</button>
+      <button type="button" class="nfeed-cat-btn" data-cat="celeb">Người nổi tiếng</button>
+      <button type="button" class="nfeed-cat-btn" data-cat="vietnam">Việt nam</button>
+      <button type="button" class="nfeed-cat-btn" data-cat="phimanh">Phim ảnh</button>
+    </div>
+  </div>
+  <div id="nfeed-list"></div>
+  <!-- Lỗi cũ: từng bị đặt trùng id="nfeed-list" nên không có #nfeed-pagination -->
+  <div id="nfeed-pagination" class="nfeed-pagination"></div>
+</main>
+<div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/tintuc.js"></script>
+</body>
+</html>

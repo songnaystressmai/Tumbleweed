@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="Không có ảnh">
+  <rect width="300" height="400" fill="#2a2a2e"/>
+  <g fill="none" stroke="#ffd700" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+    <rect x="95" y="150" width="110" height="80" rx="10"/>
+    <circle cx="150" cy="190" r="20"/>
+    <path d="M120 150l8-14h44l8 14"/>
+  </g>
+  <text x="150" y="285" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#bbb">Chưa có ảnh</text>
+</svg>

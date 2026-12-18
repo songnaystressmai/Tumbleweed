@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đăng nhập / Đăng ký – Tumbleweed</title>
+  <meta name="description" content="Đăng nhập / Đăng ký – Tumbleweed" />
+  <link rel="icon" type="image/svg+xml" href="images/logo1.svg" />
+  <!-- Bật dark mode TRƯỚC khi vẽ trang để không bị nháy màu sáng -->
+  <script>try{if(localStorage.getItem('darkmode'))document.documentElement.classList.add('darkmode')}catch(e){}</script>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-login">
+<div id="site-header"></div>
+<main class="login-main">
+  <div class="login-box">
+    <div class="tab-header">
+      <button type="button" class="tab-btn active" id="tab-login">Đăng Nhập</button>
+      <button type="button" class="tab-btn" id="tab-register">Đăng Ký</button>
+    </div>
+
+    <form class="form active" id="login-form" autocomplete="on">
+      <div class="form-group"><label for="login-username">Tên đăng nhập</label><input id="login-username" type="text" required autocomplete="username" /></div>
+      <div class="form-group"><label for="login-password">Mật khẩu</label><input id="login-password" type="password" required autocomplete="current-password" /></div>
+      <button class="form-btn" type="submit">Đăng Nhập</button>
+      <div class="form-message" id="login-message" role="alert"></div>
+    </form>
+
+    <form class="form" id="register-form" autocomplete="off">
+      <div class="form-group"><label for="register-fullname">Họ tên</label><input id="register-fullname" type="text" required /></div>
+      <div class="form-group"><label for="register-username">Tên tài khoản</label><input id="register-username" type="text" required pattern="[A-Za-z0-9_.\-]{3,20}" title="3-20 ký tự: chữ, số, _ . -" /></div>
+      <div class="form-group"><label for="register-password">Mật khẩu</label><input id="register-password" type="password" required minlength="4" autocomplete="new-password" /></div>
+      <div class="form-group"><label for="register-password2">Nhập lại mật khẩu</label><input id="register-password2" type="password" required autocomplete="new-password" /></div>
+      <div class="form-group"><label for="register-hometown">Quê quán</label><input id="register-hometown" type="text" required /></div>
+      <div class="form-group"><label for="register-birthday">Ngày sinh</label><input id="register-birthday" type="date" required /></div>
+      <div class="form-group"><label for="register-gender">Giới tính</label>
+        <select id="register-gender" required><option value="">-- Chọn giới tính --</option><option value="Nam">Nam</option><option value="Nữ">Nữ</option><option value="Khác">Khác</option></select>
+      </div>
+      <!-- Đã xoá ô "Loại tài khoản: Admin": trước đây ai cũng tự đăng ký thành admin được -->
+      <div class="form-group form-group--check"><label><input id="register-terms" type="checkbox" required /> Tôi đồng ý với <a href="#">điều khoản</a> &amp; <a href="#">chính sách</a></label></div>
+      <button class="form-btn" type="submit">Đăng Ký</button>
+      <div class="form-message" id="register-message" role="alert"></div>
+    </form>
+  </div>
+</main>
+<div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

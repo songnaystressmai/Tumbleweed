@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phim – Tumbleweed</title>
+  <meta name="description" content="Phim – Tumbleweed" />
+  <link rel="icon" type="image/svg+xml" href="images/logo1.svg" />
+  <!-- Bật dark mode TRƯỚC khi vẽ trang để không bị nháy màu sáng -->
+  <script>try{if(localStorage.getItem('darkmode'))document.documentElement.classList.add('darkmode')}catch(e){}</script>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-phim">
+<div id="site-header"></div>
+<main class="movieapp-container container">
+  <aside class="movieapp-sidebar" aria-label="Danh mục phim">
+    <h2 class="sidebar-title">Danh mục</h2>
+    <!-- Các nút danh mục được phim.js vẽ từ data.js -->
+    <nav class="movieapp-categories" id="movieapp-categories"></nav>
+  </aside>
+  <section class="movieapp-main">
+    <h1 class="sr-only">Phim</h1>
+    <div class="movieapp-searchbar">
+      <input id="movieapp-search" type="search" placeholder="Tìm tên phim..." aria-label="Tìm tên phim" />
+      <button id="movieapp-search-btn" type="button" aria-label="Tìm kiếm"><i class="fa fa-search"></i></button>
+    </div>
+    <div id="movieapp-list"></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/phim.js"></script>
+</body>
+</html>
